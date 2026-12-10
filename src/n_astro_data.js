@@ -64,18 +64,5 @@ var ARQ12=[
  {id:'gov',n:'O Governante',lema:'O poder não é tudo, é a única coisa.',desej:'Controle, ordem, prosperidade',medo:'Caos, ser derrubado',luz:'Liderança, responsabilidade, visão de conjunto.',som:'Autoritarismo, não delegar, medo de perder o lugar.'}
 ];
 var ARQ_NOTA='Os 12 arquétipos aqui seguem a sistematização moderna de Carol Pearson e Margaret Mark, que se apoia na ideia de arquétipo de Jung mas não é uma lista dele. A ligação com os signos é uma afinidade sugerida, não uma regra clássica da astrologia. Não misture com os arquétipos das deusas: são sistemas separados.';
-var CIDADES=[
- ['Rio Branco','AC',-9.97,-67.81],['Maceió','AL',-9.67,-35.74],['Macapá','AP',0.03,-51.07],['Manaus','AM',-3.12,-60.02],
- ['Salvador','BA',-12.97,-38.51],['Barreiras','BA',-12.15,-44.99],['Luís Eduardo Magalhães','BA',-12.10,-45.80],['São Félix do Coribe','BA',-13.40,-44.20],
- ['Irecê','BA',-11.30,-41.86],['Feira de Santana','BA',-12.27,-38.97],['Vitória da Conquista','BA',-14.86,-40.84],['Juazeiro','BA',-9.41,-40.50],['Ilhéus','BA',-14.79,-39.05],
- ['Fortaleza','CE',-3.73,-38.53],['Brasília','DF',-15.79,-47.88],['Vitória','ES',-20.32,-40.34],['Goiânia','GO',-16.68,-49.25],
- ['São Luís','MA',-2.53,-44.30],['Cuiabá','MT',-15.60,-56.10],['Campo Grande','MS',-20.47,-54.62],
- ['Belo Horizonte','MG',-19.92,-43.94],['Uberlândia','MG',-18.92,-48.28],['Belém','PA',-1.46,-48.50],['João Pessoa','PB',-7.12,-34.86],
- ['Curitiba','PR',-25.43,-49.27],['Londrina','PR',-23.31,-51.16],['Recife','PE',-8.05,-34.88],['Teresina','PI',-5.09,-42.80],
- ['Rio de Janeiro','RJ',-22.91,-43.17],['Natal','RN',-5.79,-35.21],['Porto Alegre','RS',-30.03,-51.23],['Porto Velho','RO',-8.76,-63.90],
- ['Boa Vista','RR',2.82,-60.67],['Florianópolis','SC',-27.60,-48.55],['Joinville','SC',-26.30,-48.85],
- ['São Paulo','SP',-23.55,-46.63],['Campinas','SP',-22.91,-47.06],['Santos','SP',-23.96,-46.33],['Ribeirão Preto','SP',-21.18,-47.81],['Guarulhos','SP',-23.46,-46.53],
- ['Aracaju','SE',-10.91,-37.07],['Palmas','TO',-10.18,-48.33],['Lisboa','PT',38.72,-9.14]
-];
-var FUSO_NOTA='O fuso horário e o horário de verão mudaram várias vezes ao longo da história do Brasil, e variam por estado e por ano. O app não adivinha: use o fuso que valia na cidade naquele dia (se a certidão ou a mãe disser que era horário de verão, marque a opção). Um erro de 1 hora muda o ascendente em cerca de 15° em média, e pode mudar o signo.';
+var FUSO_NOTA='O horário de verão do Brasil mudou muito ao longo dos anos e variou por estado. No modo automático, o app usa o banco de fusos do navegador (IANA) para a cidade e a data, que guarda esse histórico, mas em datas antigas pode haver imprecisão: confira com a certidão ou com quem estava lá. Um erro de 1 hora muda o ascendente em cerca de 15°, e pode mudar o signo. Pra desligar o automático, desmarque a opção e informe o fuso na mão.';
 var AVISO_ASTRO='O mapa astral é uma leitura simbólica. Não prevê o futuro, não é diagnóstico e não substitui decisão sua nem ajuda profissional. Os textos são curtos e compostos a partir do significado de cada planeta, signo e casa.';

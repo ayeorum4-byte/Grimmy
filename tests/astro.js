@@ -15,7 +15,7 @@ let pass=0,fail=[]; const ok=(c,m)=>{c?pass++:fail.push(m)};
  await p.locator('#pfNatal summary').click();
  await p.fill('#nHora','12:00'); await p.fill('#nFuso','0');
  await p.click('#pfSalvar'); ok(/cidade ou informe/.test(await tx('#pfErro')),w+' hora exige local');
- await p.selectOption('#nCid','x'); await p.fill('#nLat','0'); await p.fill('#nLon','0'); await p.click('#pfSalvar'); await p.waitForTimeout(250);
+ await p.fill('#nLat','0'); await p.fill('#nLon','0'); await p.click('#pfSalvar'); await p.waitForTimeout(250);
  ok(/Perfil salvo/.test(await tx('#pfErro')),w+' perfil com hora salvo');
  await go('mapa');
  const txt=(await tx('#mapaRes')).replace(/\s+/g,' ');
@@ -47,9 +47,30 @@ let pass=0,fail=[]; const ok=(c,m)=>{c?pass++:fail.push(m)};
  const t2=(await tx('#mapaRes')).replace(/\s+/g,' ');
  ok(/sem hora/i.test(t2)&&/não dá pra calcular o ascendente/.test(t2),w+' aviso sem hora');
  ok(await p.locator('#mapaRes svg text.mp-ang').count()===0,w+' sem AC/MC sem hora');
- // cidade preenche coordenadas
- await go('perfil'); await p.locator('#pfNatal2 summary').click(); await p.selectOption('#nCid2',{label:'Barreiras (BA)'});
- ok(await p.inputValue('#nLat2')==='-12.15'&&await p.inputValue('#nLon2')==='-44.99',w+' cidade preenche coordenadas');
+ // cidade por busca + fuso automático
+ await go('perfil'); await p.locator('#pfNatal2 summary').click();
+ await p.fill('#nBusca2','barreir'); await p.waitForTimeout(150);
+ ok(await p.locator('#nRes2 button:has-text("Barreiras (BA)")').count()===1,w+' busca acha Barreiras');
+ await p.click('#nRes2 button:has-text("Barreiras (BA)")');
+ ok(await p.inputValue('#nLat2')==='-12.144'&&await p.inputValue('#nLon2')==='-44.997'&&await p.isChecked('#nAuto2')&&await p.isDisabled('#nFuso2'),w+' cidade preenche coordenadas e liga automático');
+ await p.fill('#nBusca2','são paulo'); ok(await p.locator('#nRes2 button:has-text("São Paulo (SP)")').count()===1,w+' busca ignora acento');
+ await p.fill('#nBusca2','zzzzqq'); ok(/não encontrada/i.test(await tx('#nRes2')),w+' cidade inexistente');
+ await p.fill('#nBusca2','irec'); ok(await p.locator('#nRes2 button:has-text("Irecê (BA)")').count()===1,w+' acha Irecê');
+ await p.fill('#nBusca2','são félix do cori'); ok(await p.locator('#nRes2 button:has-text("São Félix do Coribe (BA)")').count()===1,w+' acha São Félix do Coribe');
+ // horário de verão histórico automático: SP em 10/12/2018 = UTC-2; Barreiras 10/12/2018 = UTC-3 (sem verão)
+ await p.fill('#pfNome2','Verao SP'); await p.fill('#pfNasc2','2018-12-10'); await p.fill('#nHora2','12:00');
+ await p.fill('#nBusca2','são paulo'); await p.click('#nRes2 button:has-text("São Paulo (SP)")'); await p.click('#pfSalvar2'); await p.waitForTimeout(250);
+ await p.fill('#pfNome2','Sem Verao BA'); await p.fill('#pfNasc2','2018-12-10'); await p.locator('#pfNatal2 summary').click().catch(()=>{});
+ const d2=await p.evaluate(()=>document.querySelector('#pfNatal2 details').open); if(!d2) await p.locator('#pfNatal2 summary').click();
+ await p.fill('#nHora2','12:00'); await p.fill('#nBusca2','barreiras'); await p.click('#nRes2 button:has-text("Barreiras (BA)")'); await p.click('#pfSalvar2'); await p.waitForTimeout(250);
+ await go('mapa'); await p.selectOption('#mapaPerfil',{label:'Verao SP'}); await p.waitForTimeout(200);
+ ok(/UTC-2 \(automático, com horário de verão\)/.test(await tx('#mapaRes')),w+' SP dez/2018: UTC-2 com verão');
+ await p.selectOption('#mapaPerfil',{label:'Sem Verao BA'}); await p.waitForTimeout(200);
+ ok(/UTC-3 \(automático\)/.test(await tx('#mapaRes')),w+' Barreiras dez/2018: UTC-3');
+ await go('perfil');
+ // fuso automático sem cidade da lista dá erro
+ await p.fill('#pfNome2','Erro Auto'); await p.fill('#pfNasc2','2000-02-02'); await p.fill('#nBusca2','xx'); await p.check('#nAuto2'); await p.click('#pfSalvar2');
+ ok(/fuso automático precisa/i.test(await tx('#pfErro2')),w+' automático exige cidade da lista');
  // signos
  await go('signos'); ok(await p.locator('#sgSignos > li').count()===12&&await p.locator('#sgArq > li').count()===12&&await p.locator('#sgCasas > li').count()===12&&await p.locator('#sgPlan > li').count()===11,w+' listas signos');
  await p.fill('#sgBusca','herói'); await p.waitForTimeout(150); ok(await p.locator('#sgArq > li').count()===1&&await p.locator('#sgSignos > li').count()>=1,w+' busca herói');

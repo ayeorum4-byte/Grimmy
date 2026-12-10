@@ -32,7 +32,7 @@ js=rep(js,"document.addEventListener('visibilitychange',function(){if(!document.
 # remove the base abrirRef (overridden anyway) is kept; modules inserted before init
 init="renderMoon(); renderTaro(); renderLib();"
 assert js.count(init)==1
-mods=''.join(rd(f)+'\n' for f in ['n_astro_data.js','n_deusas1.js','n_deusas2.js','n_sabas.js','n_num_data.js','n_arc_data.js','n_len_data.js','n_engine.js','n_art2.js','n_ui1.js','n_ui2.js','n_ui3.js','n_astro.js','n_init.js'])
+mods=''.join(rd(f)+'\n' for f in ['n_astro_data.js','n_cidades.js','n_deusas1.js','n_deusas2.js','n_sabas.js','n_num_data.js','n_arc_data.js','n_len_data.js','n_engine.js','n_art2.js','n_ui1.js','n_ui2.js','n_ui3.js','n_astro.js','n_init.js'])
 js=js.replace(init,mods+init)
 js=rep(js,"renderMoon(); renderTaro(); renderLib(); renderReceitas(); renderRituais(); renderRoda(); renderCal(); renderEstoque(); renderEntradas(); renderRefPend(); renderCarta(); renderFaseRituais(); renderHojeExtra(); renderTaroHist(); route(); startStore();",
  "renderMoon(); renderTaro(); renderLib(); renderReceitas(); renderRituais(); renderRoda(); renderCal(); renderEstoque(); renderEntradas(); renderRefPend(); renderCarta(); renderFaseRituais(); renderHojeExtra(); renderTaroHist(); renderNovos(); route(); startStore();")

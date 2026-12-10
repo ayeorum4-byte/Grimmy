@@ -120,3 +120,6 @@ pre.sug{white-space:pre-wrap; font:inherit; font-size:.9rem; margin:0 0 10px}
 .asp-l .meta{color:var(--muted); font-size:.85rem}
 .asp-t{display:block; font-size:.88rem; color:var(--muted)}
 .card.ceu{margin:10px 0; cursor:default}
+.cid-res{list-style:none; margin:4px 0 0; padding:0}
+.cid-res li{border-bottom:1px solid var(--line)}
+.cid-res .link{display:block; width:100%; text-align:left; padding:8px 2px; min-height:40px}

@@ -27,13 +27,29 @@ function angulosMapa(date,lat,lon){
   var asc=Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))*180/Math.PI;
   return {asc:norm360(asc),mc:norm360(mc)};
 }
+function offsetTz(tz,y,m,d,hh,mm){
+  var f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  function off(u){var q={}; f.formatToParts(new Date(u)).forEach(function(x){q[x.type]=+x.value}); return (Date.UTC(q.year,q.month-1,q.day,q.hour,q.minute,q.second)-Math.floor(u/1000)*1000)/60000}
+  var g=Date.UTC(y,m-1,d,hh,mm), o1=off(g); return off(g-o1*60000);
+}
+function fusoMin(p,n,hh,mm){
+  if(p.tz){try{return offsetTz(p.tz,n.y,n.m,n.d,hh,mm)}catch(e){}}
+  return ((p.fuso==null||p.fuso===''?-3:+p.fuso)+(p.verao?1:0))*60;
+}
 function dataNascUTC(p,horaPadrao){
   var n=parseNasc(p.nasc); if(!n) return null;
   var hh=12, mm=0;
   if(horaPadrao!=null){hh=horaPadrao[0]; mm=horaPadrao[1]}
   else if(p.hora){var q=p.hora.split(':'); hh=+q[0]; mm=+q[1]}
-  var off=(p.fuso==null||p.fuso===''?-3:+p.fuso)+(p.verao?1:0);
-  return new Date(Date.UTC(n.y,n.m-1,n.d,hh,mm)-off*3600000);
+  return new Date(Date.UTC(n.y,n.m-1,n.d,hh,mm)-fusoMin(p,n,hh,mm)*60000);
+}
+function descFuso(p){
+  var n=parseNasc(p.nasc); if(!n||!p.hora) return '';
+  var q=p.hora.split(':'), m=fusoMin(p,n,+q[0],+q[1]), h=m/60;
+  return 'UTC'+(h<0?'-':'+')+Math.abs(h).toString().replace('.',',')+(p.tz?' (automático'+(m!==offsetBase(p)?', com horário de verão':'')+')':(p.verao?' (com horário de verão marcado)':''));
+}
+function offsetBase(p){ /* fuso padrão do lugar, sem horário de verão: o menor offset do ano do nascimento */
+  var n=parseNasc(p.nasc), a=offsetTz(p.tz,n.y,1,15,12,0), b=offsetTz(p.tz,n.y,7,15,12,0); return Math.min(a,b);
 }
 function temHoraLocal(p){return !!(p.hora&&p.lat!=null&&p.lat!==''&&p.lon!=null&&p.lon!==''&&isFinite(+p.lat)&&isFinite(+p.lon))}
 function aspectosDe(pls){
@@ -85,34 +101,51 @@ function leituraPlaneta(x){
 /* ---------- campos de nascimento (hora, cidade, fuso) ---------- */
 function natalMonta(p){
   var box=$('pfNatal'+p); if(!box||box.firstChild) return;
-  var cid=el('select',{id:'nCid'+p,'aria-label':'Cidade de nascimento'},el('option',{value:''},'Escolher a cidade'));
-  CIDADES.forEach(function(c,i){cid.append(el('option',{value:String(i)},c[0]+' ('+c[1]+')'))});
-  cid.append(el('option',{value:'x'},'Outra (digitar coordenadas)'));
-  cid.addEventListener('change',function(){
-    var v=cid.value; if(v!==''&&v!=='x'){$('nLat'+p).value=CIDADES[+v][2]; $('nLon'+p).value=CIDADES[+v][3]; if(CIDADES[+v][1]==='PT'&&$('nFuso'+p).value==='-3') $('nFuso'+p).value='0'}
+  var busca=el('input',{type:'text',id:'nBusca'+p,autocomplete:'off',placeholder:'Digite o nome da cidade (ex.: Barreiras)','aria-label':'Cidade de nascimento'});
+  var res=el('ul',{class:'cid-res',id:'nRes'+p,role:'listbox'}), tz=el('input',{type:'hidden',id:'nTz'+p});
+  function fechar(){res.replaceChildren()}
+  function aplicaAuto(){var on=$('nAuto'+p).checked; $('nFuso'+p).disabled=on; $('nVerao'+p).disabled=on}
+  busca.addEventListener('input',function(){
+    tz.value=''; $('nAuto'+p).checked=false; aplicaAuto(); fechar();
+    var q=norm(busca.value).trim(); if(q.length<2) return;
+    var out=[], i, c;
+    for(i=0;i<MUN.length&&out.length<8;i++){c=MUN[i]; if(norm(c[0]).indexOf(q)===0) out.push(c)}
+    for(i=0;i<MUN.length&&out.length<8;i++){c=MUN[i]; if(norm(c[0]).indexOf(q)>0) out.push(c)}
+    out.forEach(function(c){
+      res.append(el('li',null,el('button',{type:'button',class:'link',role:'option',onclick:function(){
+        busca.value=c[0]+' ('+c[1]+')'; $('nLat'+p).value=c[2]; $('nLon'+p).value=c[3]; tz.value=MUN_TZ[c[4]]; $('nAuto'+p).checked=true; aplicaAuto(); fechar();
+      }},c[0]+' ('+c[1]+')')));
+    });
+    if(!out.length) res.append(el('li',{class:'fine',text:'Cidade não encontrada. Digite as coordenadas abaixo.'}));
   });
   box.append(
     el('details',{class:'mini-d'},el('summary',{text:'Mapa astral: hora e local de nascimento (opcional)'}),
       el('p',{class:'fine',text:'Sem hora e cidade o app calcula os planetas nos signos, mas não o ascendente nem as casas. Hora e local são dados pessoais: só ficam neste navegador.'}),
       el('div',{class:'grid2'},
         el('label',{class:'field',for:'nHora'+p},el('span',{class:'label',text:'Hora de nascimento'}),el('input',{type:'time',id:'nHora'+p})),
-        el('label',{class:'field',for:'nFuso'+p},el('span',{class:'label',text:'Fuso (UTC)'}),el('input',{type:'number',id:'nFuso'+p,step:'0.5',min:'-12',max:'14',value:'-3',inputmode:'decimal'})),
-        el('label',{class:'field wide',for:'nCid'+p},el('span',{class:'label',text:'Cidade'}),cid),
+        el('label',{class:'field wide',for:'nBusca'+p},el('span',{class:'label',text:'Cidade (todos os municípios do Brasil)'}),busca,tz,res),
         el('label',{class:'field',for:'nLat'+p},el('span',{class:'label',text:'Latitude (sul é negativo)'}),el('input',{type:'number',id:'nLat'+p,step:'any',min:'-90',max:'90',inputmode:'decimal'})),
         el('label',{class:'field',for:'nLon'+p},el('span',{class:'label',text:'Longitude (oeste é negativo)'}),el('input',{type:'number',id:'nLon'+p,step:'any',min:'-180',max:'180',inputmode:'decimal'}))),
-      el('label',{class:'c-consent'},el('input',{type:'checkbox',id:'nVerao'+p}),el('span',{text:'Naquele dia valia horário de verão (some 1 hora ao fuso)'})),
+      el('label',{class:'c-consent'},el('input',{type:'checkbox',id:'nAuto'+p,onchange:aplicaAuto}),el('span',{text:'Calcular o fuso e o horário de verão automaticamente pela cidade e pela data'})),
+      el('div',{class:'grid2'},
+        el('label',{class:'field',for:'nFuso'+p},el('span',{class:'label',text:'Fuso manual (UTC)'}),el('input',{type:'number',id:'nFuso'+p,step:'0.5',min:'-12',max:'14',value:'-3',inputmode:'decimal'}))),
+      el('label',{class:'c-consent'},el('input',{type:'checkbox',id:'nVerao'+p}),el('span',{text:'Naquele dia valia horário de verão (soma 1 hora ao fuso manual)'})),
       el('p',{class:'fine',text:FUSO_NOTA})));
 }
 function natalLer(p){
-  var hora=$('nHora'+p).value, lat=$('nLat'+p).value, lon=$('nLon'+p).value, fuso=$('nFuso'+p).value, cv=$('nCid'+p).value;
-  var out={hora:'',cidade:'',lat:'',lon:'',fuso:-3,verao:false};
+  var hora=$('nHora'+p).value, lat=$('nLat'+p).value, lon=$('nLon'+p).value, fuso=$('nFuso'+p).value, cid=$('nBusca'+p).value.trim(), tz=$('nTz'+p).value;
+  var out={hora:'',cidade:'',lat:'',lon:'',fuso:-3,verao:false,tz:''};
   if(fuso!==''&&isFinite(+fuso)) out.fuso=Math.max(-12,Math.min(14,+fuso));
   out.verao=$('nVerao'+p).checked;
   if(lat!==''&&lon!==''&&isFinite(+lat)&&isFinite(+lon)){
     if(Math.abs(+lat)>90||Math.abs(+lon)>180) return {erro:'Latitude vai de -90 a 90 e longitude de -180 a 180.'};
     out.lat=+lat; out.lon=+lon;
   }else if(lat!==''||lon!==''){return {erro:'Preencha latitude e longitude, ou escolha uma cidade.'}}
-  if(cv!==''&&cv!=='x') out.cidade=CIDADES[+cv][0]; else if(cv==='x') out.cidade='coordenadas informadas';
+  out.cidade=cid;
+  if($('nAuto'+p).checked){
+    if(!tz) return {erro:'O fuso automático precisa de uma cidade escolhida na lista. Escolha a cidade ou desmarque o automático.'};
+    out.tz=tz;
+  }
   if(hora){
     if(out.lat===''){return {erro:'Pra usar a hora de nascimento, escolha a cidade ou informe as coordenadas.'}}
     out.hora=hora;
@@ -123,8 +156,8 @@ function natalPreencher(p,perfil){
   natalMonta(p);
   $('nHora'+p).value=perfil.hora||''; $('nFuso'+p).value=perfil.fuso==null?-3:perfil.fuso;
   $('nLat'+p).value=perfil.lat==null?'':perfil.lat; $('nLon'+p).value=perfil.lon==null?'':perfil.lon; $('nVerao'+p).checked=!!perfil.verao;
-  var idx=-1; CIDADES.forEach(function(c,i){if(c[0]===perfil.cidade) idx=i});
-  $('nCid'+p).value=idx>-1?String(idx):(perfil.lat!==''&&perfil.lat!=null?'x':'');
+  $('nBusca'+p).value=perfil.cidade||''; $('nTz'+p).value=perfil.tz||''; $('nAuto'+p).checked=!!perfil.tz;
+  $('nFuso'+p).disabled=!!perfil.tz; $('nVerao'+p).disabled=!!perfil.tz; $('nRes'+p).replaceChildren();
 }
 function natalLimpar(p){natalMonta(p); natalPreencher(p,{})}
 
@@ -198,7 +231,7 @@ function renderMapa(){
   try{m=mapaAstral(p,mapaSys)}catch(e){m=null}
   if(!m){box.append(el('p',{class:'vazio',text:'Não consegui calcular o mapa com esses dados.'})); return}
   var sol=m.planetas[0], lua=m.planetas[1];
-  var cab=el('p',{class:'fine',style:'margin-top:0'},'Nascimento: '+dataBR(p.nasc)+(p.hora?' às '+p.hora:' (sem hora)')+(p.cidade?', '+p.cidade:'')+'. Sistema tropical, posições geocêntricas.');
+  var cab=el('p',{class:'fine',style:'margin-top:0'},'Nascimento: '+dataBR(p.nasc)+(p.hora?' às '+p.hora:' (sem hora)')+(p.cidade?', '+p.cidade:'')+(p.hora?'. Fuso usado: '+descFuso(p):'')+'. Sistema tropical, posições geocêntricas.');
   box.append(cab);
   if(!m.hora) box.append(el('p',{class:'aviso'},'Sem hora e local de nascimento não dá pra calcular o ascendente nem as casas. Os planetas estão calculados para o meio-dia local'+(m.luaFaixa?'. A Lua mudou de signo nesse dia (de '+m.luaFaixa[0]+' pra '+m.luaFaixa[1]+'), então o signo dela depende da hora. Edite o perfil e informe a hora.':'.')));
   var cards=el('div',{class:'cards'});
@@ -251,7 +284,7 @@ function renderMapa(){
   });
   box.append(arl);
   box.append(el('details',{class:'mini-d'},el('summary',{text:'Como o mapa foi calculado'}),
-    el('p',{text:'Planetas: efemérides da biblioteca astronomy-engine (licença MIT), posições geocêntricas no zodíaco tropical, com precessão e aberração. Nodo Norte: nodo médio. Ascendente e meio do céu: tempo sideral local, obliquidade da eclíptica e latitude do local. Casas: '+(m.sys==='iguais'?'iguais, de 30° a partir do ascendente.':'por signos inteiros (a casa 1 é o signo inteiro do ascendente).')+' Placidus e outros sistemas não estão disponíveis. Hora local passa para UTC pelo fuso informado, '+(p.verao?'mais 1 hora de horário de verão marcado.':'sem horário de verão.')}),
+    el('p',{text:'Planetas: efemérides da biblioteca astronomy-engine (licença MIT), posições geocêntricas no zodíaco tropical, com precessão e aberração. Nodo Norte: nodo médio. Ascendente e meio do céu: tempo sideral local, obliquidade da eclíptica e latitude do local. Casas: '+(m.sys==='iguais'?'iguais, de 30° a partir do ascendente.':'por signos inteiros (a casa 1 é o signo inteiro do ascendente).')+' Placidus e outros sistemas não estão disponíveis. A hora local passa para UTC pelo fuso '+(p.tz?'automático da cidade ('+p.tz+'), com o horário de verão que o banco de fusos do navegador registra para aquela data.':'informado'+(p.verao?', mais 1 hora de horário de verão marcado.':', sem horário de verão.'))}),
     el('p',{text:'Sem hora, os planetas usam o meio-dia local e a Lua pode estar em outro signo.'})));
   box.append(el('p',{class:'fine',text:AVISO_ASTRO}));
   box.append(el('div',{class:'acts'},el('button',{type:'button',class:'btn ghost',onclick:function(){anotar(resumoMapaTxt(p,m),'tiragem',{k:'mapa',id:p.id,n:'Mapa astral: '+p.nome})}},'Anotar resumo no diário')));
