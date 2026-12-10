@@ -1,0 +1,211 @@
+
+  <!-- DEUSAS -->
+  <section id="v-deusas" class="view" aria-label="Deusas" hidden>
+    <div class="subnav" data-sub="acervo"></div>
+    <h1 class="sec-lg">Deusas</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Deusas de sete tradições, cada uma no seu panteão e no seu contexto. As correspondências de ervas e cristais são associações populares e modernas, não parte das religiões antigas. Os símbolos desta página são desenhos próprios, não imagens históricas.</p>
+    <div id="deusaHoje"></div>
+    <h2 class="sec">Todas as deusas</h2>
+    <label class="field" for="dsBusca"><span class="label">Buscar por nome, atributo ou símbolo</span>
+      <input type="search" id="dsBusca" autocomplete="off" placeholder="lua, colheita, coruja, justiça"></label>
+    <label class="field" for="dsTrad"><span class="label">Tradição</span>
+      <select id="dsTrad"><option value="todas">Todas as tradições</option></select></label>
+    <span class="label" style="display:block;margin:4px 0 6px">Panteão</span>
+    <div class="chips" id="dsPan" role="group" aria-label="Filtrar por panteão"></div>
+    <span class="label" style="display:block;margin:4px 0 6px">Atributo</span>
+    <div class="chips" id="dsTags" role="group" aria-label="Filtrar por atributo"></div>
+    <p class="fine" id="dsCont" role="status" style="margin-top:0"></p>
+    <ul class="lib" id="dsLista"></ul>
+    <p class="vazio" id="dsVazio" hidden>Nenhuma deusa com esse filtro.</p>
+  </section>
+
+  <!-- RODA DO ANO -->
+  <section id="v-roda" class="view" aria-label="Roda do Ano" hidden>
+    <div class="subnav" data-sub="acervo"></div>
+    <h1 class="sec-lg">Roda do Ano</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Os oito sabás. Solstícios e equinócios são calculados (momento astronômico). Os quatro de meio de estação têm data tradicional fixa. Toque numa fatia para abrir.</p>
+    <span class="label" style="display:block;margin:0 0 6px">Hemisfério</span>
+    <div class="chips" role="group" aria-label="Hemisfério"><button type="button" id="hemiSul" aria-pressed="true">Sul</button><button type="button" id="hemiNorte" aria-pressed="false">Norte</button></div>
+    <div class="cal-nav">
+      <button type="button" class="ar" id="rodaPrev" aria-label="Ano anterior">‹</button>
+      <h2 id="rodaAnoTxt"></h2>
+      <button type="button" class="ar" id="rodaNext" aria-label="Próximo ano">›</button>
+    </div>
+    <div id="rodaSvg" class="roda-svg"></div>
+    <div class="acts"><button type="button" class="link" id="rodaHoje">Ir pra hoje</button></div>
+    <div id="sabaDet"></div>
+  </section>
+
+  <!-- ARCANOS -->
+  <section id="v-arcanos" class="view" aria-label="Arcano pessoal e anual" hidden>
+    <div class="subnav" data-sub="oraculos"></div>
+    <h1 class="sec-lg">Arcano pessoal e anual</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Dois arcanos maiores calculados pela sua data de nascimento: um que acompanha a vida toda e um que muda a cada aniversário.</p>
+    <div id="arcCtl">
+      <label class="field" for="arcPerfil"><span class="label">Perfil</span><select id="arcPerfil"></select></label>
+      <div class="cal-nav">
+        <button type="button" class="ar" id="arcPrev" aria-label="Ano anterior">‹</button>
+        <h2 id="arcAnoTxt"></h2>
+        <button type="button" class="ar" id="arcNext" aria-label="Próximo ano">›</button>
+      </div>
+      <div class="acts"><button type="button" class="link" id="arcAtual">Ir pro ano vigente</button></div>
+    </div>
+    <div id="arcRes"></div>
+  </section>
+
+  <!-- BARALHO CIGANO -->
+  <section id="v-cigano" class="view" aria-label="Baralho Cigano" hidden>
+    <div class="subnav" data-sub="oraculos"></div>
+    <h1 class="sec-lg">Baralho Cigano</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Petit Lenormand, 36 cartas, todas em pé (não há carta invertida). Cada carta pesa pelas vizinhas, então a leitura é de conjunto.</p>
+    <h2 class="sec" style="margin-top:8px">Carta cigana do dia</h2>
+    <div id="lenDia"></div>
+    <h2 class="sec">Tiragem</h2>
+    <div class="chips" id="lenSp" role="group" aria-label="Tipo de tiragem"></div>
+    <p class="fine" id="lenDesc" style="margin-top:0"></p>
+    <label class="field" id="lenNw" for="lenN" hidden><span class="label">Quantas cartas (1 a 36)</span>
+      <input type="number" id="lenN" min="1" max="36" step="1" value="5" inputmode="numeric"></label>
+    <div class="chips" id="lenModo" role="group" aria-label="Como tirar"></div>
+    <label class="field" for="lenPergunta" style="margin-top:6px"><span class="label">Pergunta (opcional)</span>
+      <input type="text" id="lenPergunta" maxlength="200" autocomplete="off" placeholder="O que você quer olhar?"></label>
+    <button type="button" class="btn" id="lenGo">Embaralhar e tirar</button>
+    <div id="lenPick" style="margin-top:18px"></div>
+    <div id="lenRes" style="margin-top:18px"></div>
+    <div id="lenSel" class="len-sel" aria-live="polite"></div>
+    <h2 class="sec">Tiragens anteriores</h2>
+    <ul class="lib" id="lenHist" style="margin-top:0"></ul>
+    <p class="vazio" id="lenHistVazio">Nenhuma tiragem ainda.</p>
+    <h2 class="sec">As 36 cartas</h2>
+    <label class="field" for="lenBusca"><span class="label">Buscar por nome, palavra-chave ou tema</span>
+      <input type="search" id="lenBusca" autocomplete="off" placeholder="amor, caminho, dinheiro, Cavaleiro"></label>
+    <div class="chips" id="lenPolChips" role="group" aria-label="Filtrar por polaridade"></div>
+    <p class="fine" id="lenCont" role="status" style="margin-top:0"></p>
+    <ul class="lib" id="lenLista"></ul>
+  </section>
+
+  <!-- CONSULTAS FÍSICAS -->
+  <section id="v-consultas" class="view" aria-label="Consultas físicas" hidden>
+    <div class="subnav" data-sub="oraculos"></div>
+    <h1 class="sec-lg">Consultas físicas</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Registre leituras feitas com baralho de verdade, seu ou de quem você atende. Tudo fica só neste navegador. Guarde só o que precisa e só com o consentimento da pessoa: nome, pergunta e fotos são dados pessoais (LGPD).</p>
+    <form id="cForm" autocomplete="off" novalidate>
+      <h2 class="sec" id="cTitulo" style="margin-top:8px">Nova consulta</h2>
+      <div class="grid2">
+        <label class="field" for="cConsulente"><span class="label">Consulente</span><input type="text" id="cConsulente" maxlength="80" placeholder="Nome ou apelido"></label>
+        <label class="field" for="cData"><span class="label">Data</span><input type="date" id="cData"></label>
+        <label class="field wide" for="cPergunta"><span class="label">Pergunta</span><input type="text" id="cPergunta" maxlength="240" placeholder="O que foi perguntado"></label>
+      </div>
+      <span class="label" style="display:block;margin:0 0 6px">Baralho</span>
+      <div class="chips" id="cBaralhoChips" role="group" aria-label="Baralho usado"></div>
+      <label class="field" for="cMetodo"><span class="label">Método</span><select id="cMetodo"></select></label>
+      <div class="acts" style="margin-top:0">
+        <button type="button" class="btn ghost" id="cMontarBtn">Montar posições do método</button>
+        <button type="button" class="btn ghost" id="cAddBtn">Adicionar carta</button>
+      </div>
+      <div id="cLinhas" class="c-linhas"></div>
+      <div id="cSug"></div>
+      <label class="field" for="cFoto" style="margin-top:12px"><span class="label">Foto da tiragem (opcional, fica só neste aparelho)</span>
+        <input type="file" id="cFoto" accept="image/*"></label>
+      <div id="cFotoPrev"></div>
+      <label class="field" for="cInterp"><span class="label">Interpretação pessoal</span><textarea id="cInterp" maxlength="6000" placeholder="O que você leu nas cartas"></textarea></label>
+      <label class="field" for="cNotas"><span class="label">Notas</span><textarea id="cNotas" maxlength="3000" placeholder="O que a pessoa respondeu, retorno combinado"></textarea></label>
+      <label class="c-consent"><input type="checkbox" id="cConsent"><span>A pessoa consentiu que eu guarde estes dados (ou a consulta é sobre mim).</span></label>
+      <p class="erro" id="cErro" role="alert"></p>
+      <div class="acts"><button type="submit" class="btn" id="cSalvar">Guardar consulta</button><button type="button" class="link" id="cCancelar" hidden>Cancelar edição</button></div>
+    </form>
+    <h2 class="sec">Consultas registradas</h2>
+    <label class="field" for="cBusca"><span class="label">Buscar por consulente, pergunta ou carta</span><input type="search" id="cBusca" placeholder="nome, assunto, carta"></label>
+    <div class="chips" id="cFiltro" role="group" aria-label="Filtrar por baralho"></div>
+    <p class="fine" id="cCont" role="status" style="margin-top:0"></p>
+    <ul class="lib" id="cHist" style="margin-top:0"></ul>
+    <p class="vazio" id="cVazio">Nenhuma consulta registrada ainda.</p>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="v-perfil" class="view" aria-label="Perfil" hidden>
+    <div class="subnav" data-sub="eu"></div>
+    <h1 class="sec-lg">Perfil</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Seu nome completo e sua data de nascimento alimentam a numerologia e os arcanos. Nada sai deste navegador: cada pessoa, no seu aparelho, vê só o que ela mesma guardou.</p>
+    <p class="fine stline" role="status" style="margin-top:0"></p>
+    <div id="perfilResumo"></div>
+    <form id="pfForm" autocomplete="off" novalidate>
+      <div class="grid2">
+        <label class="field wide" for="pfNome"><span class="label">Nome completo (como no registro de nascimento)</span><input type="text" id="pfNome" maxlength="120" autocomplete="off"></label>
+        <label class="field" for="pfNasc"><span class="label">Data de nascimento</span><input type="date" id="pfNasc"></label>
+      </div>
+      <div id="pfNatal"></div>
+      <p class="erro" id="pfErro" role="status"></p>
+      <div class="acts"><button type="submit" class="btn" id="pfSalvar">Salvar meu perfil</button></div>
+    </form>
+    <h2 class="sec">Hemisfério</h2>
+    <p class="fine" style="margin-top:0">Define as datas dos sabás, o sentido da lua e as estações. O padrão é o sul.</p>
+    <div class="chips" role="group" aria-label="Hemisfério"><button type="button" id="cfgSul" aria-pressed="true">Sul</button><button type="button" id="cfgNorte" aria-pressed="false">Norte</button></div>
+    <h2 class="sec">Outras pessoas</h2>
+    <p class="fine" style="margin-top:0">Para calcular a numerologia e os arcanos de familiares ou consulentes. Elas não aparecem em nenhum lugar fora deste navegador.</p>
+    <ul class="pf-lista" id="pfLista"></ul>
+    <p class="vazio" id="pfVazio">Ninguém cadastrado.</p>
+    <form id="pfForm2" autocomplete="off" novalidate>
+      <div class="grid2">
+        <label class="field wide" for="pfNome2"><span class="label">Nome completo</span><input type="text" id="pfNome2" maxlength="120"></label>
+        <label class="field" for="pfNasc2"><span class="label">Data de nascimento</span><input type="date" id="pfNasc2"></label>
+      </div>
+      <div id="pfNatal2"></div>
+      <p class="erro" id="pfErro2" role="status"></p>
+      <div class="acts"><button type="submit" class="btn ghost" id="pfSalvar2">Adicionar pessoa</button><button type="button" class="link" id="pfCancelar2" hidden>Cancelar</button></div>
+    </form>
+    <h2 class="sec">Seus dados</h2>
+    <p class="fine" style="margin-top:0">Os dados ficam no armazenamento deste navegador, sem criptografia, e não há conta nem login. Quem usar o mesmo navegador no mesmo aparelho vê os mesmos dados. Exporte um arquivo para guardar uma cópia. Fotos de consultas não entram na exportação.</p>
+    <div class="acts"><button type="button" class="btn ghost" id="exportar">Exportar meus dados (JSON)</button><button type="button" class="btn ghost danger" id="apagarTudo">Apagar todos os meus dados</button></div>
+    <p class="fine" id="apagarMsg" role="status"></p>
+  </section>
+
+  <!-- NUMEROLOGIA -->
+  <section id="v-numerologia" class="view" aria-label="Numerologia" hidden>
+    <div class="subnav" data-sub="eu"></div>
+    <h1 class="sec-lg">Numerologia</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Numerologia pitagórica a partir do nome completo e da data de nascimento, com o cálculo mostrado passo a passo.</p>
+    <div id="numCtl">
+      <label class="field" for="numPerfil"><span class="label">Perfil</span><select id="numPerfil"></select></label>
+      <label class="field" for="numData"><span class="label">Calcular ciclos pessoais para a data</span><input type="date" id="numData"></label>
+      <div class="acts" style="margin-top:0"><button type="button" class="link" id="numHoje">Usar hoje</button></div>
+    </div>
+    <div id="numRes"></div>
+  </section>
+
+  <!-- MAPA ASTRAL -->
+  <section id="v-mapa" class="view" aria-label="Mapa astral" hidden>
+    <div class="subnav" data-sub="eu"></div>
+    <h1 class="sec-lg">Mapa astral</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Planetas, ascendente, casas e aspectos calculados pela data, hora e local de nascimento. Leitura simbólica, sem promessa de futuro.</p>
+    <div id="mapaCtl">
+      <label class="field" for="mapaPerfil"><span class="label">Perfil</span><select id="mapaPerfil"></select></label>
+      <div class="chips" id="mapaCasas" role="group" aria-label="Sistema de casas"></div>
+    </div>
+    <div id="mapaRes"></div>
+  </section>
+
+  <!-- SIGNOS E ARQUÉTIPOS -->
+  <section id="v-signos" class="view" aria-label="Signos e arquétipos" hidden>
+    <div class="subnav" data-sub="acervo"></div>
+    <h1 class="sec-lg">Signos e arquétipos</h1>
+    <div class="orn" data-orn></div>
+    <p class="lede">Os 12 signos, os planetas, as 12 casas e os 12 arquétipos de personalidade. São sistemas simbólicos separados dos das deusas e do tarô.</p>
+    <label class="field" for="sgBusca"><span class="label">Buscar</span><input type="search" id="sgBusca" autocomplete="off" placeholder="fogo, Vênus, Herói, casa 7"></label>
+    <h2 class="sec">Signos</h2>
+    <p class="fine" id="sgNota" style="margin-top:0"></p>
+    <ul class="lib" id="sgSignos"></ul>
+    <h2 class="sec">Arquétipos</h2>
+    <ul class="lib" id="sgArq" style="margin-top:0"></ul>
+    <h2 class="sec">Planetas</h2>
+    <ul class="lib" id="sgPlan" style="margin-top:0"></ul>
+    <h2 class="sec">Casas</h2>
+    <ul class="lib" id="sgCasas" style="margin-top:0"></ul>
+  </section>
