@@ -20,7 +20,7 @@ js=rep(js,"  erro:'Não consegui salvar agora. Tente de novo em instantes.'\n};"
 js=rep(js,"var VIEWS=['hoje','taro','calendario','biblioteca','receitas','rituais','estoque','diario'];",
  "var VIEWS=['hoje','taro','arcanos','cigano','consultas','calendario','biblioteca','receitas','rituais','estoque','deusas','roda','signos','perfil','numerologia','mapa','diario'];")
 js=rep(js,"var TABOF={hoje:'hoje',taro:'taro',calendario:'calendario',biblioteca:'acervo',receitas:'acervo',rituais:'acervo',estoque:'acervo',diario:'diario'};",
- "var TABOF={hoje:'hoje',taro:'oraculos',arcanos:'oraculos',cigano:'oraculos',consultas:'oraculos',calendario:'calendario',biblioteca:'acervo',receitas:'acervo',rituais:'acervo',estoque:'acervo',deusas:'acervo',roda:'acervo',signos:'acervo',perfil:'eu',numerologia:'eu',mapa:'eu',diario:'diario'};")
+ "var TABOF={hoje:'hoje',taro:'oraculos',arcanos:'oraculos',cigano:'oraculos',consultas:'oraculos',calendario:'calendario',biblioteca:'acervo',receitas:'acervo',rituais:'acervo',estoque:'acervo',deusas:'acervo',roda:'acervo',signos:'acervo',perfil:'eu',numerologia:'eu',mapa:'mapa',diario:'diario'};")
 js=rep(js,"var SUBS=[['biblioteca','Biblioteca'],['receitas','Receitas'],['rituais','Rituais'],['estoque','Estoque']];",
  "var SUBGR={acervo:[['biblioteca','Biblioteca'],['receitas','Receitas'],['rituais','Rituais'],['estoque','Estoque'],['deusas','Deusas'],['roda','Roda do Ano'],['signos','Signos']],oraculos:[['taro','Tarô'],['arcanos','Arcanos'],['cigano','Cigano'],['consultas','Consultas']],eu:[['perfil','Perfil'],['numerologia','Numerologia'],['mapa','Mapa astral']]};")
 js=rep(js,"  SUBS.forEach(function(s){n.append(el('a',{href:'#'+s[0],'data-s':s[0]},s[1]))});",
@@ -46,7 +46,8 @@ body=rep(body,'<section id="v-taro" class="view" aria-label="Tarô" hidden>\n   
 newb=rd('new_body.html')
 body=rep(body,'  </section>\n</div>\n\n<nav class="tabs"','  </section>\n'+newb+'</div>\n\n<nav class="tabs"')
 body=rep(body,'<p class="fine" style="margin-top:0">Hemisfério sul. As datas oscilam um dia de um ano pro outro.</p>\n    <dl class="next" id="roda"></dl>','<p class="fine" id="rodaNota" style="margin-top:0"></p>\n    <dl class="next" id="roda"></dl>')
-body=rep(body,'<li><a href="#taro" data-tab="taro">','<li><a href="#taro" data-tab="oraculos">')
+body=rep(body,'<li><a href="#taro" data-tab="taro">','<li><a href="#mapa" data-tab="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/></svg>Mapa</a></li>\n    <li><a href="#taro" data-tab="oraculos">')
+body=rep(body,'    <dl class="next">\n      <div><dt>Próxima lua cheia','    <h2 class="sec" style="margin-top:6px">Seu mapa astral</h2>\n    <div id="mapaHoje"></div>\n\n    <dl class="next">\n      <div><dt>Próxima lua cheia')
 body=rep(body,'</svg>Tarô</a></li>','</svg>Oráculos</a></li>')
 head=rep(head,'</style>\n</head>' if '</style>\n</head>' in head else '</style>', rd('new.css')+'</style>\n</head>' if '</style>\n</head>' in head else rd('new.css')+'</style>', cnt=head.count('</style>\n</head>' if '</style>\n</head>' in head else '</style>')) if False else head
 # insert CSS before the LAST </style>

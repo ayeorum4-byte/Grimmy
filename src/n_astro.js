@@ -234,7 +234,7 @@ function renderMapa(){
   var cab=el('p',{class:'fine',style:'margin-top:0'},'Nascimento: '+dataBR(p.nasc)+(p.hora?' às '+p.hora:' (sem hora)')+(p.cidade?', '+p.cidade:'')+(p.hora?'. Fuso usado: '+descFuso(p):'')+'. Sistema tropical, posições geocêntricas.');
   box.append(cab);
   if(!m.hora) box.append(el('p',{class:'aviso'},'Sem hora e local de nascimento não dá pra calcular o ascendente nem as casas. Os planetas estão calculados para o meio-dia local'+(m.luaFaixa?'. A Lua mudou de signo nesse dia (de '+m.luaFaixa[0]+' pra '+m.luaFaixa[1]+'), então o signo dela depende da hora. Edite o perfil e informe a hora.':'.')));
-  var cards=el('div',{class:'cards'});
+  var cards=el('div',{class:'cards tres'});
   function big(t,pos,extra){return el('div',{class:'card'},el('span',{class:'label',text:t}),el('div',{class:'card-t'},el('b',{text:gl(pos.signo.g)+' '+pos.signo.n}),el('span',{class:'card-p',text:pos.grau+'°'+(extra||'')})))}
   cards.append(big('Sol',sol.pos),big('Lua',lua.pos,m.luaFaixa?' (depende da hora)':''));
   if(m.hora) cards.append(big('Ascendente',m.ascPos)); else cards.append(el('div',{class:'card cta'},el('span',{class:'label',text:'Ascendente'}),el('div',{class:'card-t'},el('b',{text:'—'}),el('span',{class:'card-p',text:'precisa de hora e local'}))));
@@ -331,4 +331,23 @@ function renderCeu(){
     }catch(e){}
   }
   box.append(c);
+}
+
+/* ---------- mapa no começo da tela Hoje ---------- */
+function renderMapaHoje(){
+  var box=$('mapaHoje'); if(!box) return; box.replaceChildren();
+  var pr=perfilPrincipal(), m=null;
+  if(pr){try{m=mapaAstral(pr,'inteiras')}catch(e){m=null}}
+  if(!m){
+    box.append(el('a',{class:'card cta',href:'#perfil'},el('span',{class:'label',text:'Mapa astral'}),
+      el('div',{class:'card-t'},el('b',{text:'Veja o seu mapa aqui'}),el('span',{class:'card-p',text:'Cadastre sua data de nascimento no perfil. Com a hora e a cidade, o mapa mostra também o ascendente e as casas.'}))));
+    return;
+  }
+  function mini(t,pos){return el('div',{class:'card'},el('span',{class:'label',text:t}),el('div',{class:'card-t'},el('b',{text:gl(pos.signo.g)+' '+pos.signo.n}),el('span',{class:'card-p',text:pos.grau+'°'})))}
+  var cards=el('div',{class:'cards tres'});
+  cards.append(mini('Sol',m.planetas[0].pos),mini('Lua',m.planetas[1].pos));
+  if(m.hora) cards.append(mini('Ascendente',m.ascPos));
+  else cards.append(el('a',{class:'card cta',href:'#perfil'},el('span',{class:'label',text:'Ascendente'}),el('div',{class:'card-t'},el('b',{text:'—'}),el('span',{class:'card-p',text:'falta hora e cidade'}))));
+  var w=rodaMapa(m); w.classList.add('mini');
+  box.append(cards,w,el('div',{class:'acts',style:'justify-content:center'},el('a',{class:'btn',href:'#mapa',text:'Abrir o mapa completo'})));
 }

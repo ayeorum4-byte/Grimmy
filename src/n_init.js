@@ -17,7 +17,7 @@ function renderView(v){
   else if(v==='consultas') renderConsultas();
 }
 function renderNovos(){
-  renderHojeNota(); renderPainel(); renderSeuDia(); renderLenDia(); renderCeu();
+  renderHojeNota(); renderPainel(); renderSeuDia(); renderLenDia(); renderCeu(); renderMapaHoje();
   var v=viewAtual(); if(v==='hoje'){renderMoon()}
   renderView(v);
 }
