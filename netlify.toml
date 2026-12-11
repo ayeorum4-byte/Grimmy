@@ -1,0 +1,3 @@
+# O Netlify publica só a pasta "site" (apenas o index.html), sem build.
+[build]
+  publish = "site"
